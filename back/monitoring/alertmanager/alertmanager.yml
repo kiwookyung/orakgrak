@@ -32,51 +32,18 @@ receivers:
     webhook_configs:
       - url: '${MATTERMOST_WEBHOOK_URL}'
         send_resolved: true
-        title: '[{{.Status | toUpper}}] 오락가락이 알림'
-        text: |
-          {{- range .Alerts }}
-          **알림:** {{ .Annotations.summary }}
-          **설명:** {{ .Annotations.description }}
-          **심각도:** {{ .Labels.severity }}
-          **인스턴스:** {{ .Labels.instance }}
-          **시간:** {{ .StartsAt.Format "2006-01-02 15:04:05" }}
-          ---
-          {{- end }}
 
   # 심각한 알림용 (빨간색)
   - name: 'mattermost-critical'
     webhook_configs:
       - url: '${MATTERMOST_WEBHOOK_URL}'
         send_resolved: true
-        title: '🚨 [긴급] 오락가락이 응급 알림'
-        text: |
-          ## 🔥 긴급 알림 🔥
-          {{- range .Alerts }}
-          **⚠️ 알림:** {{ .Annotations.summary }}
-          **📝 설명:** {{ .Annotations.description }}
-          **🎯 인스턴스:** {{ .Labels.instance }}
-          **⏰ 시작 시간:** {{ .StartsAt.Format "2006-01-02 15:04:05" }}
-          **🔍 상세 정보:** {{ .GeneratorURL }}
-          ---
-          {{- end }}
-
-          **조치 필요:** 즉시 조사가 필요합니다!
 
   # 경고 알림용 (노란색)
   - name: 'mattermost-warnings'
     webhook_configs:
       - url: '${MATTERMOST_WEBHOOK_URL}'
         send_resolved: true
-        title: '⚠️ [경고] 오락가락이 알림'
-        text: |
-          ## ⚠️ 경고 알림
-          {{- range .Alerts }}
-          **알림:** {{ .Annotations.summary }}
-          **설명:** {{ .Annotations.description }}
-          **인스턴스:** {{ .Labels.instance }}
-          **시간:** {{ .StartsAt.Format "2006-01-02 15:04:05" }}
-          ---
-          {{- end }}
 
 # 억제 규칙 (중복 알림 방지)
 inhibit_rules:
