@@ -28,20 +28,29 @@ receivers:
   # 기본 Mattermost 알림
   - name: 'mattermost-notifications'
     webhook_configs:
-      - url: '${MATTERMOST_WEBHOOK_URL}'
+      - url: 'http://host.docker.internal:8080/api/webhook/alertmanager'
         send_resolved: true
+        http_config:
+          headers:
+            Content-Type: 'application/json; charset=utf-8'
 
-  # 심각한 알림용 (빨간색)
+  # 심각한 알림용
   - name: 'mattermost-critical'
     webhook_configs:
-      - url: '${MATTERMOST_WEBHOOK_URL}'
+      - url: 'http://host.docker.internal:8080/api/webhook/alertmanager'
         send_resolved: true
+        http_config:
+          headers:
+            Content-Type: 'application/json; charset=utf-8'
 
-  # 경고 알림용 (노란색)
+  # 경고 알림용
   - name: 'mattermost-warnings'
     webhook_configs:
-      - url: '${MATTERMOST_WEBHOOK_URL}'
+      - url: 'http://host.docker.internal:8080/api/webhook/alertmanager'
         send_resolved: true
+        http_config:
+          headers:
+            Content-Type: 'application/json; charset=utf-8'
 
 # 억제 규칙 (중복 알림 방지)
 inhibit_rules:
