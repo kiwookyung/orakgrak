@@ -6,8 +6,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Music, Sparkles, Clock } from 'lucide-react';
-import { useCoverStore } from '../../stores/coverStore';
-import type { Track, Mood } from '../../types/cover';
+import { useCoverStore } from '@/stores/coverStore';
+import type { Track, Mood } from '@/types/cover';
 
 interface TracksSummaryProps {
   tracks: Track[];
