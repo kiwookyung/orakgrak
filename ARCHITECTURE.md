@@ -99,9 +99,9 @@
                             ☁️ External Services & CI/CD Pipeline
 
     ┌─────────────────┐         📡 Git Webhook           ┌─────────────────┐
-    │   📦 GitLab     │ ─────────────────────────────────▶│  🛠️ Jenkins     │ ← 🏗️ CI/CD Engine
+    │   📦 GitHub     │ ─────────────────────────────────▶│  🛠️ Jenkins     │ ← 🏗️ CI/CD Engine
     │   Repository    │ ← 🔄 Source Code Management      │    :9090        │    📋 Pipeline Automation
-    │ git.ssafy.com   │   🚀 Push Event Triggers         │ (EC2 Host)      │    🔧 Build + Test + Deploy
+    │                 │   🚀 Push Event Triggers         │ (EC2 Host)      │    🔧 Build + Test + Deploy
     │                 │   🌳 Branch Protection           │                 │    📊 Build History
     │ ┌─────────────┐ │   🔒 Access Control              │ ┌─────────────┐ │    🚨 Failure Notifications
     │ │   Backend   │ │                                  │ │  Frontend   │ │
@@ -139,7 +139,7 @@ Technology Stack Summary:
 Frontend: React (Static) | Backend: Spring Boot (Java) + FastAPI (Python)
 Database: MySQL 8.0 + Redis 7 + Pinecone Vector DB
 Message Queue: Apache Kafka (KRaft Mode) | Reverse Proxy: Nginx
-Monitoring: Prometheus + Grafana + Loki + Alertmanager | CI/CD: GitLab → Jenkins
+Monitoring: Prometheus + Grafana + Loki + Alertmanager | CI/CD: GitHub → Jenkins
 Container: Docker Compose | Automation: n8n | SSL: Let's Encrypt
 ```
 
@@ -154,7 +154,7 @@ Container: Docker Compose | Automation: n8n | SSL: Let's Encrypt
 - **Monitoring**: Prometheus + Grafana + Loki + Alertmanager
 - **Reverse Proxy**: Nginx
 - **Container**: Docker Compose
-- **CI/CD**: GitLab → Jenkins
+- **CI/CD**: GitHub → Jenkins
 - **Workflow Automation**: n8n
 
 ---
